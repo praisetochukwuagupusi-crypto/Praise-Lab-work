@@ -1,0 +1,42 @@
+//Agupusi Praise Tochukwu
+//CIS/CSC/24/070
+import java.util.Scanner;
+
+public class Calculator {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print("Enter first number:  ");
+        double a = in.nextDouble();
+        System.out.print("Enter second number: ");
+        double b = in.nextDouble();
+        System.out.print("Enter operator (+ - * /): ");
+        String op = in.next();   // read as String → switch on String
+        in.close();
+
+        double result;
+        switch (op) {
+            case "+":
+                result = a + b;
+                System.out.println(a + " + " + b + " = " + result);
+                break;
+            case "-":
+                result = a - b;
+                System.out.println(a + " - " + b + " = " + result);
+                break;
+            case "*":
+                result = a * b;
+                System.out.println(a + " * " + b + " = " + result);
+                break;
+            case "/":
+                if (b == 0) {
+                    System.out.println("Error: division by zero");
+                } else {
+                    result = a / b;
+                    System.out.println(a + " / " + b + " = " + result);
+                }
+                break;
+            default:
+                System.out.println("Error: unknown operator '" + op + "'");
+        }
+    }
+}
